@@ -130,11 +130,11 @@ export default function Home() {
                 <div className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white dark:bg-slate-700 dark:ring-slate-950" />
                 <h3 className="font-semibold text-lg">Web Developer</h3>
                 <div className="text-sm text-slate-500 mb-3 flex justify-between items-center">
-                  <span>UMKM Project</span>
+                  <span>Startup Business</span>
                   <span>2024</span>
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">
-                  Developed web solutions for local small businesses (UMKM) to support their online presence and day-to-day operations, focusing on clean interfaces and functional backend integration.
+                  Developed web solutions for a startup business to support their online presence and day-to-day operations, focusing on clean interfaces and functional backend integration.
                 </p>
               </div>
             </div>
