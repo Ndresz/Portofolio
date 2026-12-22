@@ -115,26 +115,26 @@ export default function Home() {
               {/* Experience Item 2 */}
               <div className="relative border-l border-slate-200 dark:border-slate-800 pl-6 pb-2">
                 <div className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white dark:bg-slate-700 dark:ring-slate-950" />
-                <h3 className="font-semibold text-lg">Security Division</h3>
+                <h3 className="font-semibold text-lg">Game Developer</h3>
                 <div className="text-sm text-slate-500 mb-3 flex justify-between items-center">
-                  <span>PPIF 2025</span>
+                  <span>Into the Void (3D Game)</span>
                   <span>2025 — 2026</span>
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">
-                  Responsible for ensuring the safety and security of events and operations during the PPIF 2025 program.
+                  Lead Game Designer, Backend Developer, and Story Writer for a 3D third-person exploration-horror game focused on scam awareness and digital literacy. Collaborated with a 4-person team to design core gameplay mechanics, backend systems, and the narrative.
                 </p>
               </div>
 
               {/* Experience Item 3 */}
               <div className="relative border-l border-slate-200 dark:border-slate-800 pl-6 pb-2 border-transparent">
                 <div className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white dark:bg-slate-700 dark:ring-slate-950" />
-                <h3 className="font-semibold text-lg">Liaison Officer</h3>
+                <h3 className="font-semibold text-lg">Web Developer</h3>
                 <div className="text-sm text-slate-500 mb-3 flex justify-between items-center">
-                  <span>RoboCamp (Robotics Tourney)</span>
+                  <span>UMKM Project</span>
                   <span>2024</span>
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">
-                  Acted as the primary point of contact between organizers and participating teams, ensuring smooth communication and coordination throughout the robotics tournament.
+                  Developed web solutions for local small businesses (UMKM) to support their online presence and day-to-day operations, focusing on clean interfaces and functional backend integration.
                 </p>
               </div>
             </div>
