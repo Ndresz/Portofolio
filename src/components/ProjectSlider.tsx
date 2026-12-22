@@ -2,14 +2,29 @@
 
 import { useState, useEffect } from "react";
 
-const projects = [
+interface Project {
+  id: number;
+  title: string;
+  role?: string;
+  description: string;
+  tech: string[];
+  link?: string;
+  linkLabel?: string;
+  bgClass: string;
+  images: string[];
+}
+
+const projects: Project[] = [
   {
     id: 1,
-    title: "Garuda Hacks 7.0 Participant",
-    description: "Built a direct-to-consumer digital marketplace to connect local farmers directly with consumers. Engineered catalog browsing, product filtering, and transaction flows.",
-    tech: ["React", "JavaScript"],
-    bgClass: "bg-slate-800",
-    images: ["/garuda-1.png", "/garuda-2.png"],
+    title: "Into the Void",
+    role: "Lead Game Designer, Backend Developer & Story Writer",
+    description: "A single-player 3D third-person exploration-horror game themed around scam awareness and digital literacy, set in a surreal low-poly 1950s hotel. Worked with a 4-person team to design core gameplay, backend systems, and the narrative.",
+    tech: ["3D Game", "Game Design", "Backend", "Story Writing"],
+    link: "https://darren2umn.itch.io/intothevoid",
+    linkLabel: "Play on itch.io",
+    bgClass: "bg-zinc-950",
+    images: ["/intothevoid-1.png", "/intothevoid-2.png", "/intothevoid-3.png", "/intothevoid-4.png"],
   },
   {
     id: 2,
@@ -21,6 +36,14 @@ const projects = [
   },
   {
     id: 3,
+    title: "Garuda Hacks 7.0 Participant",
+    description: "Built a direct-to-consumer digital marketplace to connect local farmers directly with consumers. Engineered catalog browsing, product filtering, and transaction flows.",
+    tech: ["React", "JavaScript"],
+    bgClass: "bg-slate-800",
+    images: ["/garuda-1.png", "/garuda-2.png"],
+  },
+  {
+    id: 4,
     title: "2D Browser RPG Engine",
     description: "Developed a 2D browser-based RPG engine inspired by classic top-down adventure mechanics. Implemented core game loops, grid movement, and collision handling.",
     tech: ["React", "JavaScript", "DOM"],
@@ -28,7 +51,7 @@ const projects = [
     images: ["/game-1.png", "/game-2.png"],
   },
   {
-    id: 4,
+    id: 5,
     title: "Samsung Innovation Campus",
     description: "Graduated with a Final Score of 99.40. Completed intensive training in Python Programming, Data Types, Control Flow, and AI Prompting Hacks.",
     tech: ["Python", "Certification"],
@@ -41,7 +64,7 @@ export default function ProjectSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [innerImageIndex, setInnerImageIndex] = useState(0);
 
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -106,12 +129,24 @@ export default function ProjectSlider() {
                 <p className="text-slate-200 text-xs sm:text-base max-w-2xl mb-4 line-clamp-4 sm:line-clamp-none">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {project.tech.map((tech) => (
                     <span key={tech} className="rounded-full bg-white/20 backdrop-blur-sm border border-white/10 px-3 py-1 text-xs font-medium text-white">
                       {tech}
                     </span>
                   ))}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white text-slate-900 hover:bg-slate-200 px-3 py-1 text-xs font-semibold transition-colors"
+                    >
+                      {project.linkLabel || "View Project"}
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                  )}
                 </div>
               </div>
               </div>
@@ -191,15 +226,24 @@ export default function ProjectSlider() {
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
                 {selectedProject.title}
               </h2>
+
+              {selectedProject.role && (
+                <div className="mb-6">
+                  <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">My Role</h4>
+                  <p className="text-slate-200 font-medium text-sm sm:text-base">
+                    {selectedProject.role}
+                  </p>
+                </div>
+              )}
               
-              <div className="mb-8">
+              <div className="mb-6">
                 <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Project Description</h4>
                 <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
                   {selectedProject.description}
                 </p>
               </div>
 
-              <div>
+              <div className={selectedProject.link ? "mb-8" : ""}>
                 <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Technologies</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.tech.map((tech) => (
@@ -209,6 +253,18 @@ export default function ProjectSlider() {
                   ))}
                 </div>
               </div>
+
+              {selectedProject.link && (
+                <a
+                  href={selectedProject.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-200"
+                >
+                  {selectedProject.linkLabel || "View Project"}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                </a>
+              )}
             </div>
           </div>
         </div>
