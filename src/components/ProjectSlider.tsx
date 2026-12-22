@@ -20,7 +20,7 @@ const projects: Project[] = [
     title: "Into the Void",
     role: "Lead Game Designer, Backend Developer & Story Writer",
     description: "A single-player 3D third-person exploration-horror game themed around scam awareness and digital literacy, set in a surreal low-poly 1950s hotel. Worked with a 4-person team to design core gameplay, backend systems, and the narrative.",
-    tech: ["3D Game", "Game Design", "Backend", "Story Writing"],
+    tech: ["Unity", "C#", "Blender"],
     link: "https://darren2umn.itch.io/intothevoid",
     linkLabel: "Play on itch.io",
     bgClass: "bg-zinc-950",
