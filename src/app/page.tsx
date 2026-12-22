@@ -13,8 +13,7 @@ export default function Home() {
             Available for work
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl text-balance">
-            Hi, I'm Andreas. <br className="hidden sm:block" />
-            I build things for the web.
+            Hi, I'm Andreas.
           </h1>
           <p className="max-w-xl text-lg text-slate-600 dark:text-slate-400">
             Hey there, welcome to my website! I am a software enthusiast with a passion for creating innovative solutions. Explore my projects, learn more about me, and feel free to reach out!
